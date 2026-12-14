@@ -20,6 +20,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      # FlashClips started out in Kinggregv2/FlashClips. Copy any of its releases this repo
+      # doesn't have yet (same tag, title, notes, files, commit), so the version numbering
+      # below carries on from them. Does nothing once they're all here.
+      - name: Copy releases from the old repo
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OLD: Kinggregv2/FlashClips
+        run: |
+          for tag in $(gh api "repos/$OLD/releases?per_page=100" --jq 'reverse | .[].tag_name'); do
+            gh release view "$tag" >/dev/null 2>&1 && continue
+            echo "Copying $tag"
+            dir=$(mktemp -d)
+            gh release download "$tag" --repo "$OLD" --dir "$dir"
+            gh api "repos/$OLD/releases/tags/$tag" --jq '.body // ""' > "$dir.notes"
+            title=$(gh api "repos/$OLD/releases/tags/$tag" --jq '.name // .tag_name')
+            sha=$(gh api "repos/$OLD/commits/$tag" --jq .sha)
+            gh release create "$tag" "$dir"/* --target "$sha" --title "$title" --notes-file "$dir.notes"
+          done
       - name: Pick the version
         id: v
         env:
