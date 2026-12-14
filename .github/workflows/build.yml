@@ -20,10 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
       # FlashClips started out in Kinggregv2/FlashClips. Copy any of its releases this repo
-      # doesn't have yet (same tag, title, notes, files, commit), so the version numbering
+      # doesn't have yet (same tag, title, notes and files), so the version numbering
       # below carries on from them. Does nothing once they're all here.
       - name: Copy releases from the old repo
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -38,9 +36,11 @@ jobs:
             gh release download "$tag" --repo "$OLD" --dir "$dir"
             gh api "repos/$OLD/releases/tags/$tag" --jq '.body // ""' > "$dir.notes"
             title=$(gh api "repos/$OLD/releases/tags/$tag" --jq '.name // .tag_name')
+            # The tag can't point at the original commit: GitHub refuses a GITHUB_TOKEN ref
+            # whose workflow files differ from main's. The notes name the original instead.
             sha=$(gh api "repos/$OLD/commits/$tag" --jq .sha)
-            git push origin "$sha:refs/tags/$tag"
-            gh release create "$tag" "$dir"/* --verify-tag --title "$title" --notes-file "$dir.notes"
+            printf '\n\nCopied from %s (original commit %s).\n' "$OLD" "$sha" >> "$dir.notes"
+            gh release create "$tag" "$dir"/* --target "$GITHUB_SHA" --title "$title" --notes-file "$dir.notes"
           done
       - name: Pick the version
         id: v
