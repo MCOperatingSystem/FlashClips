@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       # FlashClips started out in Kinggregv2/FlashClips. Copy any of its releases this repo
       # doesn't have yet (same tag, title, notes, files, commit), so the version numbering
       # below carries on from them. Does nothing once they're all here.
@@ -37,7 +39,8 @@ jobs:
             gh api "repos/$OLD/releases/tags/$tag" --jq '.body // ""' > "$dir.notes"
             title=$(gh api "repos/$OLD/releases/tags/$tag" --jq '.name // .tag_name')
             sha=$(gh api "repos/$OLD/commits/$tag" --jq .sha)
-            gh release create "$tag" "$dir"/* --target "$sha" --title "$title" --notes-file "$dir.notes"
+            git push origin "$sha:refs/tags/$tag"
+            gh release create "$tag" "$dir"/* --verify-tag --title "$title" --notes-file "$dir.notes"
           done
       - name: Pick the version
         id: v
