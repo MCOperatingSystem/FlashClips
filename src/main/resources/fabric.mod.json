@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "clips",
+  "version": "${version}",
+  "name": "Clips",
+  "description": "Chat-free rolling screen recording with game audio. Saves a short mp4 when you pop a totem, get a kill, or press the clip key.",
+  "authors": ["Kinggregv2"],
+  "contact": {
+    "sources": "https://github.com/MCOperatingSystem/FlashClips",
+    "issues": "https://github.com/MCOperatingSystem/FlashClips/issues"
+  },
+  "license": "GPL-3.0-or-later",
+  "icon": "assets/clips/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.flashclips.FlashClips"],
+    "modmenu": ["dev.flashclips.ClipsModMenu"]
+  },
+  "mixins": ["clips.mixins.json"],
+  "accessWidener": "${access}",
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "cloth-config": "*"
+  },
+  "breaks": {
+    "flashclips": "*"
+  }
+}

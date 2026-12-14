@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+}
+
+configurations {
+    bundle
+    implementation.extendsFrom bundle
+}
+
+dependencies {
+    // FFmpeg and its natives are packed into the jar, so it runs on its own.
+    bundle("org.bytedeco:javacpp:${project.javacpp_version}") { transitive = false }
+    bundle("org.bytedeco:ffmpeg:${project.ffmpeg_version}") { transitive = false }
+    project.ffmpeg_platforms.split(',').each { p ->
+        bundle("org.bytedeco:javacpp:${project.javacpp_version}:${p}") { transitive = false }
+        bundle("org.bytedeco:ffmpeg:${project.ffmpeg_version}:${p}") { transitive = false }
+    }
+}
+
+jar {
+    archiveFileName = 'montage-generator.jar'
+    manifest {
+        attributes 'Main-Class': 'dev.flashclips.montage.Main', 'Enable-Native-Access': 'ALL-UNNAMED'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from({ configurations.bundle.collect { zipTree(it) } }) {
+        exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/MANIFEST.MF', 'module-info.class',
+                'META-INF/versions/*/module-info.class'
+    }
+}
