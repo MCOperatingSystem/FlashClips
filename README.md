@@ -6,6 +6,18 @@ For Minecraft 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 and 26.4: each release h
 
 Requires Fabric API, and Java 21 (1.21.11) or 25 (26.x).
 
+## On a server
+
+Put the same jar in the server's `mods` folder too. The server then clips every player kill from the killer's point of view:
+
+- The server works out who got the kill (sword, bow, crystal, anchor, TNT cart...) and tells the killer's game, so kills are never missed or guessed from chat.
+- The killer's game saves the clip with the usual rules (no chat or HUD overlays) and sends it to the server, which keeps it in `montage clips/PLAYER` in the server folder. Run the montage generator in the server folder to make a montage of everyone's kills.
+- Only players with Clips installed get clipped; players without it can still join. Each player can stop sending their clips in the Clips settings (they're still saved on their own computer).
+
+Server settings are in `config/clips-server.json`: `clipKills`, `collectClips`, `uploadPartsPerTick` (upload speed per player, 4 is about 2.4 MB/s), `maxClipMegabytes` and `keepFreeGigabytes`.
+
+The server can't film anything itself (it has no screen), which is why the recording happens on each player's game.
+
 ## Montage Generator
 
 Turns the clips the mod saves (in `montage clips`) into a montage.

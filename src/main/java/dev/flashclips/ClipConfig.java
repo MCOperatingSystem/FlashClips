@@ -54,6 +54,9 @@ public class ClipConfig {
     /** Constant-quality level (lower = better quality, bigger files). ~18-23 is sensible. */
     public int screenQuality = 20;
 
+    /** On a server with Clips that collects kill clips, send yours to it after they're saved. */
+    public boolean sendKillClipsToServers = true;
+
     private transient Path file;
 
     /** Loads config/clips.json (or the old config/flashclips.json once, if that's all there is). */

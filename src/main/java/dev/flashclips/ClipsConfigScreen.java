@@ -58,6 +58,12 @@ final class ClipsConfigScreen {
                 .setSaveConsumer(v -> cfg.screenAudio = v)
                 .build());
 
+        general.addEntry(entries.startBooleanToggle(Component.literal("Send kill clips to servers"), cfg.sendKillClipsToServers)
+                .setDefaultValue(true)
+                .setTooltip(Component.literal("On a server that runs Clips and keeps everyone's kill clips, send yours to it after they're saved. They are still saved on your computer either way."))
+                .setSaveConsumer(v -> cfg.sendKillClipsToServers = v)
+                .build());
+
         builder.setSavingRunnable(() -> {
             cfg.screenMaxClipSeconds = Math.max(cfg.screenMaxClipSeconds, cfg.screenSecondsBefore + cfg.screenSecondsAfter);
             cfg.save();

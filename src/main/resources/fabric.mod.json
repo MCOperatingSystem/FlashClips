@@ -3,7 +3,7 @@
   "id": "clips",
   "version": "${version}",
   "name": "Clips",
-  "description": "Chat-free rolling screen recording with game audio. Saves a short mp4 when you pop a totem, get a kill, or press the clip key.",
+  "description": "Chat-free rolling screen recording with game audio. Saves a short mp4 when you pop a totem, get a kill, or press the clip key. On a server, it clips every kill from the killer's point of view and collects the clips.",
   "authors": ["Kinggregv2"],
   "contact": {
     "sources": "https://github.com/MCOperatingSystem/FlashClips",
@@ -11,8 +11,9 @@
   },
   "license": "GPL-3.0-or-later",
   "icon": "assets/clips/icon.png",
-  "environment": "client",
+  "environment": "*",
   "entrypoints": {
+    "main": ["dev.flashclips.net.ClipsServer"],
     "client": ["dev.flashclips.FlashClips"],
     "modmenu": ["dev.flashclips.ClipsModMenu"]
   },

@@ -403,6 +403,7 @@ public final class ScreenEncoder {
             }
             check(av_write_trailer(oc), "write trailer");
             FlashClips.LOGGER.info("Saved montage clip {}", out);
+            ServerLink.onClipSaved(out, req.startMs(), req.endMs());
         } catch (Throwable t) {
             FlashClips.LOGGER.error("Failed to write montage clip {}", out, t);
         } finally {
