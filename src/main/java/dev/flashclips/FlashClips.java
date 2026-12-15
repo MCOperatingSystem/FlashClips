@@ -53,12 +53,15 @@ public class FlashClips implements ClientModInitializer {
         ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> {
             inWorld = true;
             KillTracker.reset();
+            ServerLink.reset();
         });
         ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> {
             inWorld = false;
             KillTracker.reset();
+            ServerLink.reset();
         });
 
+        ServerLink.register();
         ClientTickEvents.END_CLIENT_TICK.register(FlashClips::onEndTick);
 
         AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
@@ -93,6 +96,7 @@ public class FlashClips implements ClientModInitializer {
         }
         KillTracker.tick(mc);
         ScreenClips.tick();
+        ServerLink.tick();
     }
 
     public static boolean isInWorld() {

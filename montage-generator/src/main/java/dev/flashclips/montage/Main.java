@@ -152,10 +152,12 @@ public final class Main {
         }
     }
 
+    /** Clips in "montage clips", and one folder down (a server keeps each player's kill clips in its own folder). */
     private static List<Path> clipFiles() throws IOException {
         if (!Files.isDirectory(clipsDir)) return List.of();
-        try (Stream<Path> list = Files.list(clipsDir)) {
+        try (Stream<Path> list = Files.walk(clipsDir, 2)) {
             return list.filter(Files::isRegularFile)
+                    .filter(p -> !p.startsWith(outDir))
                     .filter(p -> {
                         String n = p.getFileName().toString().toLowerCase(Locale.ROOT);
                         return n.endsWith(".mp4") || n.endsWith(".mkv");
@@ -166,7 +168,7 @@ public final class Main {
     }
 
     private static ClipInfo probeCached(Path f) throws IOException {
-        String name = f.getFileName().toString();
+        String name = clipsDir.relativize(f).toString();
         long modified = Files.getLastModifiedTime(f).toMillis();
         Cached c = probeCache.get(name);
         if (c == null || c.modified() != modified) {

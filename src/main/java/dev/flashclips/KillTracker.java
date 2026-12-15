@@ -150,7 +150,7 @@ public final class KillTracker {
     }
 
     private static void onPlayerDied(Player p) {
-        if (!FlashClips.CONFIG.detectKillsFromHits) return;
+        if (!FlashClips.CONFIG.detectKillsFromHits || ServerLink.serverReportsKills()) return;
         Long hit = lastHitByMe.get(p.getUUID());
         if (hit != null && FlashClips.ticks() - hit <= FlashClips.CONFIG.killCreditSeconds * 20L) {
             registerKill(p.getUUID(), p.getGameProfile().name());
@@ -160,7 +160,7 @@ public final class KillTracker {
     // ---- chat death messages ----
 
     public static void onGameMessage(Component message) {
-        if (!FlashClips.CONFIG.detectKillsFromChat) return;
+        if (!FlashClips.CONFIG.detectKillsFromChat || ServerLink.serverReportsKills()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         String me = mc.player.getGameProfile().name();
@@ -241,6 +241,11 @@ public final class KillTracker {
             FlashClips.LOGGER.info("Kill message for '{}' but that player isn't in the tab list", victimText);
             registerKill(null, victimText.replaceAll("[^A-Za-z0-9_]", ""));
         }
+    }
+
+    /** The server (with Clips) says you killed this player. */
+    static void onServerKill(UUID uuid, String name) {
+        registerKill(uuid, name);
     }
 
     private static void registerKill(UUID uuid, String name) {
