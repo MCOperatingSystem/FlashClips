@@ -1,4 +1,4 @@
-Clips kills and totem pops, and saves the last 15 seconds when you press the clip key (F7 by default; change it in Options > Controls > Key Binds > Clips, and the length in the mod's settings).
+Clips kills and totem pops, and saves the last 15 seconds when you press the clip key (F7 by default; change it in Options > Controls > Key Binds > Clips, and the length in the mod's settings: the settings button next to Clips in Mod Menu).
 
 Clips show the game world with the hotbar, health, hunger, armor, XP bar and crosshair, plus any inventory you open. Chat, titles, the action bar, the scoreboard sidebar, boss bars, potion icons, the tab list, toasts, F3 and HUD overlays from other mods or servers (minimaps, ability icons) are left out of the video; your screen looks the same as always.
 
