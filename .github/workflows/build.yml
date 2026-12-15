@@ -15,6 +15,14 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Maven Central answers 429 when many builds hit it at once; retry with backoff instead of failing
+env:
+  GRADLE_OPTS: >-
+    -Dorg.gradle.internal.repository.max.retries=10
+    -Dorg.gradle.internal.repository.initial.backoff=3000
+    -Dorg.gradle.internal.http.connectionTimeout=120000
+    -Dorg.gradle.internal.http.socketTimeout=120000
+
 jobs:
   build:
     runs-on: ubuntu-latest

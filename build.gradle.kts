@@ -45,6 +45,7 @@ dependencies {
         runtimeOnly(include("org.bytedeco:ffmpeg:$ffmpeg:$p")!!)
     }
     modCompileOnly("maven.modrinth:modmenu:${sc.properties["deps.modmenu"]}") { isTransitive = false }
+    modLocalRuntime("maven.modrinth:modmenu:${sc.properties["deps.modmenu"]}") { isTransitive = false }
     modCompileOnly("maven.modrinth:cloth-config:${sc.properties["deps.cloth_config"]}") { isTransitive = false }
 }
 
